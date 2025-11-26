@@ -19,7 +19,7 @@ export const useData = () => {
     const fetchApplications = async () => {
         try {
             console.log("Fetching applications.");
-            const response = await fetch(`${GITHUB_RAW_URL}/source/data/applications.json`);
+            const response = await fetch(`${GITHUB_RAW_URL}/source/data/dynamic/applications.json`);
 
             const data: ApplicationsData = await response.json();
             applications.value = data.applications || [];
@@ -35,7 +35,7 @@ export const useData = () => {
     const fetchCategories = async () => {
         try {
             console.log("Fetching categories.");
-            const response = await fetch(`${GITHUB_RAW_URL}/source/data/categories.json`);
+            const response = await fetch(`${GITHUB_RAW_URL}/source/data/static/categories.json`);
 
             const data: CategoriesData = await response.json();
             categories.value = data.categories || [];
@@ -51,7 +51,7 @@ export const useData = () => {
     const fetchTags = async () => {
         try {
             console.log("Fetching tags.");
-            const response = await fetch(`${GITHUB_RAW_URL}/source/data/tags.json`);
+            const response = await fetch(`${GITHUB_RAW_URL}/source/data/static/tags.json`);
 
             const data: TagsData = await response.json();
 
@@ -91,7 +91,7 @@ export const useData = () => {
     const fetchPlatforms = async () => {
         try {
             console.log("Fetching platforms.");
-            const response = await fetch(`${GITHUB_RAW_URL}/source/data/platforms.json`);
+            const response = await fetch(`${GITHUB_RAW_URL}/source/data/static/platforms.json`);
 
             const data: PlatformsData = await response.json();
             platforms.value = data.platforms || [];
